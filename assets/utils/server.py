@@ -135,7 +135,8 @@ class MCPServer:
             header_region = request_region()
             if header_region and not arguments.get("region"):
                 region = header_region
-            x_host = self.openapi_dict["info"]["x-host"]
+            # Unas 86 specs traen solo x-host_prefix: el host es <prefijo>.<región>.myhuaweicloud.com
+            x_host = self.openapi_dict["info"].get("x-host") or self.openapi_dict["info"]["x-host_prefix"] + ".{region}.myhuaweicloud.com"
 
             # Multi-tenant: preferir creds del header; fallback a config/env.
             ak, sk = resolve_credentials(self.config.ak, self.config.sk)

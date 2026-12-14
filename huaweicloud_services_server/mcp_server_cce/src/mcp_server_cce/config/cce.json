@@ -5,7 +5,7 @@
     "title" : "CCE",
     "version" : "2025-06-13",
     "x-host_prefix": "cce",
-    "x-host" : "cce.{region}.myhuaweicloud.com",
+    "x-host" : "cce.{region}.myhuaweicloud.com"
   },
   "servers" : [ {
     "url" : "/"

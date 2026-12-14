@@ -82,7 +82,8 @@ def _discover_services() -> dict[str, dict]:
             if not openapi_dict:
                 continue
             tools = OpenAPIToToolsConverter(openapi_dict).convert()
-            x_host = openapi_dict["info"]["x-host"]
+            # Unas 86 specs traen solo x-host_prefix: el host es <prefijo>.<región>.myhuaweicloud.com
+            x_host = openapi_dict["info"].get("x-host") or openapi_dict["info"]["x-host_prefix"] + ".{region}.myhuaweicloud.com"
             services[code] = {
                 "openapi_dict": openapi_dict,
                 "tools": tools,
