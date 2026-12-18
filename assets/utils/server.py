@@ -23,6 +23,7 @@ from starlette.types import Receive, Scope, Send
 
 from .hwc_tools import (
     create_api_client,
+    resolve_x_host,
     build_http_info,
     load_openapi,
     filter_parameters,
@@ -135,7 +136,7 @@ class MCPServer:
             header_region = request_region()
             if header_region and not arguments.get("region"):
                 region = header_region
-            x_host = self.openapi_dict["info"]["x-host"]
+            x_host = resolve_x_host(self.openapi_dict)
 
             # Multi-tenant: preferir creds del header; fallback a config/env.
             ak, sk = resolve_credentials(self.config.ak, self.config.sk)

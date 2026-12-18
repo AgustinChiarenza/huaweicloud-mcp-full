@@ -160,6 +160,23 @@ class CustomClient(Client):
         return response
 
 
+def resolve_x_host(openapi_dict: dict) -> str:
+    """Host del servicio a partir del spec OpenAPI.
+
+    Algunos specs traen ``info.x-host`` (ej. ``ecs.{region}.myhuaweicloud.com``);
+    otros solo ``info.x-host_prefix`` (ej. ``dcs``). Para esos se arma el
+    endpoint estándar de Huawei Cloud ``<prefix>.{region}.myhuaweicloud.com``.
+    """
+    info = openapi_dict.get("info", {})
+    host = info.get("x-host")
+    if host:
+        return host
+    prefix = info.get("x-host_prefix")
+    if prefix:
+        return f"{prefix}.{{region}}.myhuaweicloud.com"
+    raise KeyError("x-host")
+
+
 def create_api_client(ak, sk, x_host, region="cn-north-4"):
     endpoint = x_host
 

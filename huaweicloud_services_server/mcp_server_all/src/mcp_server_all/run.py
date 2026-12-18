@@ -39,6 +39,7 @@ from starlette.types import Receive, Scope, Send
 
 from assets.utils.hwc_tools import (
     create_api_client,
+    resolve_x_host,
     build_http_info,
     load_openapi,
     filter_parameters,
@@ -82,7 +83,7 @@ def _discover_services() -> dict[str, dict]:
             if not openapi_dict:
                 continue
             tools = OpenAPIToToolsConverter(openapi_dict).convert()
-            x_host = openapi_dict["info"]["x-host"]
+            x_host = resolve_x_host(openapi_dict)
             services[code] = {
                 "openapi_dict": openapi_dict,
                 "tools": tools,
