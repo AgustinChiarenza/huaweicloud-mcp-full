@@ -18,6 +18,7 @@ import argparse
 import asyncio
 import contextlib
 import json
+import os
 import uuid
 from pathlib import Path
 from typing import AsyncIterator
@@ -148,7 +149,7 @@ def _build_server(services: dict[str, dict], all_tools: list[Tool]) -> Server:
         svc_tools = svc["tools"]
         x_host = svc["x_host"]
 
-        region = arguments.get("region") or "cn-north-4"
+        region = arguments.get("region") or os.environ.get("HUAWEI_REGION") or "cn-north-4"
         header_region = request_region()
         if header_region and not arguments.get("region"):
             region = header_region
