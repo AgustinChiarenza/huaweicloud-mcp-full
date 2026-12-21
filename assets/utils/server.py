@@ -1,6 +1,7 @@
 import asyncio
 import contextlib
 import json
+import os
 import time
 import uuid
 from pathlib import Path
@@ -131,7 +132,7 @@ class MCPServer:
         async def call_tool(
             name: str, arguments: dict
         ) -> list[TextContent | ImageContent | EmbeddedResource]:
-            region = arguments.get("region") or "cn-north-4"
+            region = arguments.get("region") or os.environ.get("HUAWEI_REGION") or "cn-north-4"
             # Override de region por header multi-tenant si no vino en args
             header_region = request_region()
             if header_region and not arguments.get("region"):
